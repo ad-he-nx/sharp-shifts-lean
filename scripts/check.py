@@ -9,7 +9,7 @@ import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-PAPER = "3008423ba7b44d7424a891b7b632a9ea4cc14e6d08dde86f88d2f0a26dd73e29"
+PAPER = "23296a61dca02275fe6d5007c4bef9a77cf1cac929c8e2c2475a065a8d201a4d"
 
 
 def require(condition, message):
@@ -58,13 +58,13 @@ def main():
     require(expected and len(set(expected)) == len(expected), "Missing or duplicate targets")
     challenge = read(cfg["challenge_module"] + ".lean")
     solution = read(cfg["solution_module"] + ".lean")
-    definitions = read("SharpShifts/Definitions.lean").removesuffix("end SharpShiftsV3\n")
+    definitions = read("SharpShifts/Definitions.lean").removesuffix("end SharpShiftTests\n")
     require(challenge.startswith(definitions), "Challenge and solution definitions differ")
     require(len(challenge.splitlines()) <= 1000 and len(challenge.encode()) <= 100 * 1024,
             "Challenge exceeds the size limit")
     imports = re.findall(r"^(?:public )?import (\S+)", challenge, re.M)
     require(imports and all(m.startswith("Mathlib.") for m in imports), "Check Challenge imports")
-    require(len(re.findall(r"^\s*sorry\s*$", challenge, re.M)) == len(expected),
+    require(len(re.findall(r" := by sorry$", challenge, re.M)) == len(expected),
             "Check Challenge placeholders")
     require(re.findall(r"^#print axioms (\S+)", solution, re.M) == expected, "Audit out of sync")
     for name in expected:

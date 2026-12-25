@@ -3,11 +3,15 @@ project:
   name: A proof of the sharp four exponentials conjecture
   description: >-
     Let x₁, x₂ and y₁, y₂ be two pairs of complex numbers, each linearly independent over ℚ.
-    If the four shifts βᵢⱼ and all four exponentials exp(xᵢyⱼ − βᵢⱼ) are algebraic, then each
-    product xᵢyⱼ equals its shift. For shifts in a field F of numbers algebraic over ℚ̄(2πi),
-    the possible matrices of differences are classified by the degree of 2πi over F.
-    The rational field is exceptional. The same degree determines the sharp three and five
-    exponentials tests.
+    If the four shifts βᵢⱼ and all four exponentials exp(xᵢyⱼ − βᵢⱼ) are algebraic,
+    then xᵢyⱼ = βᵢⱼ for every i and j. For shifts in a field F strictly containing ℚ and contained
+    in the algebraic closure of ℚ(2πi) in ℂ, the degree of 2πi over F determines the possible
+    matrices of differences and the answers to the three, four and five exponentials tests. Over ℚ no such
+    matrix occurs. There are maximal proper algebraically closed subfields of ℂ that
+    separate the sharp and strong tests. In a family
+    constructed from ratios of logarithms, the sharp test is equivalent to a sum-free
+    condition and the strong test to a Sidon condition. Laurent monomials describe
+    arbitrary intersections of these fields.
   authors:
   - Adam Henriksson
   responsible_maintainers:
@@ -21,16 +25,36 @@ classification:
   - 11J81
   - 11J91
 sources:
-- title: 'A proof of the sharp four exponentials conjecture: Algebraic independence of single-valued polylogarithms'
+- title: 'A proof of the sharp four exponentials conjecture: Strong exponential tests and single-valued polylogarithms'
   authors:
   - Adam Henriksson
-  id: doi:10.5281/zenodo.25625491
+  id: doi:10.5281/zenodo.25628837
   location: paper.pdf
   type: paper
   relationship: formalizes
   author_endorsement: participated
   license: CC-BY-4.0
-  note: Version 3, 25 December 2026. Section 2 and the specializations of Corollary 7 described below.
+  note: Version 5, 25 December 2026. Sections 1, 2, 8 and 10–16, with the coefficient fields specified below.
+- title: A proof of the sharp four exponentials conjecture
+  authors:
+  - Adam Henriksson
+  id: doi:10.5281/zenodo.25627185
+  location: https://zenodo.org/records/25627185
+  type: paper
+  relationship: background
+  author_endorsement: participated
+  license: CC-BY-4.0
+  note: Version 4, 25 December 2026.
+- title: 'A proof of the sharp four exponentials conjecture: Algebraic independence of single-valued polylogarithms'
+  authors:
+  - Adam Henriksson
+  id: doi:10.5281/zenodo.25625491
+  location: https://zenodo.org/records/25625491
+  type: paper
+  relationship: background
+  author_endorsement: participated
+  license: CC-BY-4.0
+  note: Version 3, 25 December 2026.
 - title: Sharp-shifts
   authors:
   - Adam Henriksson
@@ -57,14 +81,14 @@ sources:
   type: paper
   relationship: background
   location: Section 1.1 and Conjecture 1.5
-  note: Zeta Functions, Topology and Quantum Physics, 2005, pages 197–219. Reference [19].
+  note: Zeta Functions, Topology and Quantum Physics, 2005, pages 197–219. Reference [22].
 - title: Schanuel’s conjecture
   authors:
   - OpenAI
   type: paper
   relationship: background
   location: Corollary 1.3
-  note: Preprint dated 9 December 2026. Algebraic independence of rationally independent logarithms of algebraic numbers. Reference [15].
+  note: Preprint dated 9 December 2026. Algebraic independence of rationally independent logarithms of algebraic numbers. Reference [18]. This corollary also proves ordinary and strong four exponentials.
 - title: Sparse exponential arrays and sharp shifts
   authors:
   - Adam Henriksson
@@ -73,25 +97,28 @@ sources:
   type: paper
   relationship: background
   author_endorsement: participated
-  note: The affine linear forms used in Section 2. Reference [12].
+  note: The affine linear forms used in Section 2. Reference [14].
 related_formalizations:
-- id: https://zenodo.org/records/25625491
+- id: https://zenodo.org/records/25628837
   relationship: adapts
-  note: The SharpShifts sources accompanying version 3 provide the proof and manuscript statements.
-- id: https://zenodo.org/records/25623825
+  note: The ExponentialTests project accompanying version 5 supplies the proof modules.
+- id: https://zenodo.org/records/25625491
   relationship: builds-on
-  note: The original Lean formalization cited in Section 10.
+  note: The original SharpShifts arguments for the classification and exponential tests.
 - id: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean
   relationship: builds-on
-  note: OpenAI’s library in version 3. The logarithm independence theorem is used through its proof assembly.
+  note: OpenAI’s Lean library, reference [19]. The proof uses the logarithm independence theorem through its proof assembly.
 - id: https://github.com/evnsnclr/alaoglu-erdos-palomar/tree/718922c74061d83e54d24dcba6246f2320d7128b/OAI
   relationship: builds-on
   note: Evan Sinclair Smith’s Lean 4.35.0 port supplies the imported OpenAI library modules under Apache 2.0. See NOTICE.md.
 status:
   scope: >-
-    The sharp four exponentials conjecture with arbitrary algebraic shifts. Theorem 1 and
-    Corollary 7 for fields contained in the relative algebraic closure of ℚ̄(2πi) in ℂ,
-    including the rational case, roots of unity and the examples obtained by adjoining powers of 2πi.
+    The sharp four exponentials conjecture for all algebraic shifts, the degree
+    classification over subfields of the relative algebraic closure K of ℚ̄(2πi) in ℂ,
+    and explicit three, four and five exponentials tests. Further statements cover
+    products of logarithms, common real exponents, maximal subfields, arbitrary
+    intersections, algebraic nomes, polynomials in logarithms and finite products
+    of exponential values.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -116,8 +143,9 @@ automation:
     - GPT-6
     framework: OpenAI Codex
     tool_setup: >-
-      Selection of the v3 results, port to Lean 4.35.0, integration of the logarithm
-      independence proof, standalone statements, verification and repository preparation.
+      Lean formalization of the exponential tests and their consequences, integration
+      of OpenAI’s logarithm theorem, preparation of the standalone statements,
+      verification and repository preparation.
     cost:
       wall_time: not tracked
       spend_usd: not tracked
@@ -125,42 +153,157 @@ automation:
   spend_usd: not tracked
 fidelity:
   divergences: >-
-    The comparison takes K to be the relative algebraic closure of ℚ̄(2πi) in ℂ,
-    as in the final paragraph of Section 2. Theorem 1 and Corollary 7 in the paper
-    allow larger fields. The results on normalized periods, single-valued polylogarithms
-    and multiple zeta values are outside this comparison. The degree uses cardinal rank,
-    and invertibility of a rational matrix is expressed by nonvanishing of the determinant.
+    The classification, the degree tests, the logarithm product criteria and the nome
+    argument rank use K in place of the larger period fields. Algebraic independence
+    of π² and a logarithm product is compared over ℚ̄. Multiplicative independence of
+    positive bases is expressed as rational independence of their real logarithms.
+    In Sections 12–13 the coefficient field is chosen with the logarithm basis.
+    The bounded-degree statement asserts existence of the maximal field and the
+    degree properties without specifying its exponent sequence. The intersection
+    formulas use arbitrary algebraically independent coordinates with z₀ = 2πi.
+    The nome comparison concerns arguments and multiplicative relations.
+    Section 16 contributes the finite-product statements only. The separate Periods
+    development, including the larger period fields, modular invariant values and
+    the relative Schanuel argument, is outside the comparison.
 review:
   status: self-assessed
-  notes: The results have not been independently reviewed. The seven targets include the equality of the sets of matrices, so both necessity and attainability are compared.
+  notes: The results have not been independently reviewed. The comparison includes both necessity and attainability in the classification.
 alignment:
-  namespace: SharpShiftsV3
+  namespace: SharpShiftTests
   statements:
-  - source: Section 2, the sharp four exponentials conjecture with algebraic shifts
-    lean: SharpShiftsV3.sharp_four_exponentials
-    module: Solution
+  - source: Sections 1–2, Waldschmidt’s sharp four exponentials conjecture
+    lean: SharpShiftTests.sharp_four_exponentials
+    module: SharpShifts.Tests
     status: proved
-  - source: Theorem 1, the exact set for algebraic shifts
-    lean: SharpShiftsV3.algebraic_shifts
-    module: Solution
+  - source: Theorem 1 for algebraic shifts, including attainability of zero
+    lean: SharpShiftTests.algebraic_shifts
+    module: SharpShifts.Tests
     status: proved
-  - source: Theorem 1, the exceptional field of rational numbers
-    lean: SharpShiftsV3.rational_shifts
-    module: Solution
+  - source: Theorem 1 for the exceptional rational field
+    lean: SharpShiftTests.rational_shifts
+    module: SharpShifts.Tests
     status: proved
   - source: Theorem 1, equation (2) for ℚ ⊊ F ⊆ K
-    lean: SharpShiftsV3.classification
+    lean: SharpShiftTests.classification
+    module: SharpShifts.Tests
+    status: proved
+  - source: Theorem 1, roots of unity for F ⊆ K
+    lean: SharpShiftTests.torsion
+    module: SharpShifts.Tests
+    status: proved
+  - source: Section 2, adjoining a positive power of 2πi to a field of algebraic numbers
+    lean: SharpShiftTests.power_shifts
+    module: SharpShifts.Tests
+    status: proved
+  - source: Corollary 7 and Theorem 9 for F ⊆ K
+    lean: SharpShiftTests.corollary7
+    module: SharpShifts.Tests
+    status: proved
+  - source: Section 1, ordinary four exponentials by taking zero shifts
+    lean: SharpShiftTests.ordinary_four_exponentials
+    module: Targets
+    status: proved
+  - source: Section 10, strong four exponentials over the algebraic numbers
+    lean: SharpShiftTests.strong_four_exponentials
+    module: Targets
+    status: proved
+  - source: Corollary 10(i), three exponentials with nonzero algebraic coefficient
+    lean: SharpShiftTests.three_exponentials
+    module: SharpShifts.Tests
+    status: proved
+  - source: Corollary 10(ii), sharp three exponentials
+    lean: SharpShiftTests.sharp_three_exponentials
+    module: SharpShifts.Tests
+    status: proved
+  - source: Corollary 10(iii), strong three exponentials
+    lean: SharpShiftTests.strong_three_exponentials
+    module: SharpShifts.Tests
+    status: proved
+  - source: Corollary 10(iv), sharp five exponentials
+    lean: SharpShiftTests.sharp_five_exponentials
+    module: SharpShifts.Tests
+    status: proved
+  - source: Section 10, transcendence of exp(π²)
+    lean: SharpShiftTests.exp_pi_sq
+    module: SharpShifts.Tests
+    status: proved
+  - source: Corollary 11, membership of a logarithm product in V over K
+    lean: SharpShiftTests.log_product_iff
+    module: SharpShifts.Tests
+    status: proved
+  - source: Corollary 11, membership of a nonzero logarithm product in K
+    lean: SharpShiftTests.log_product_in_field
     module: Solution
     status: proved
-  - source: Theorem 1, the root of unity conclusion for F ⊆ K
-    lean: SharpShiftsV3.torsion
+  - source: Corollary 11, independence of π² and a logarithm product over ℚ̄
+    lean: SharpShiftTests.complex_log_product
     module: Solution
     status: proved
-  - source: Section 2, degree and classification after adjoining a positive power of 2πi to a field of algebraic numbers
-    lean: SharpShiftsV3.power_shifts
+  - source: Section 11, real logarithm products over K and ℚ̄
+    lean: SharpShiftTests.real_log_product
+    module: SharpShifts.Tests
+    status: proved
+  - source: Section 11, weak four exponentials
+    lean: SharpShiftTests.weak_four_exponentials
+    module: Targets
+    status: proved
+  - source: Section 11.2, common real exponents of independent positive algebraic bases
+    lean: SharpShiftTests.algebraic_powers_iff_rational
+    module: PowersOfBases
+    status: proved
+  - source: Section 11.2, integrality for distinct primes
+    lean: SharpShiftTests.integer_of_prime_powers
+    module: PowersOfBases
+    status: proved
+  - source: Proposition 12 and Theorem 13(i)–(ii), choice of basis and exponent criteria
+    lean: SharpShiftTests.exponent_criteria
+    module: SharpShifts.Tests
+    status: proved
+  - source: Theorem 13(iii), existence for every finite degree bound
+    lean: SharpShiftTests.bounded_degree
+    module: SharpShifts.Tests
+    status: proved
+  - source: Section 13.1, continuum many maximal fields separating the tests
+    lean: SharpShiftTests.many_maximal_fields
     module: Solution
     status: proved
-  - source: Corollary 7 for F ⊆ K, including the three and five exponentials tests
-    lean: SharpShiftsV3.corollary7
+  - source: Section 13.2, the arbitrary-family rank formula following Theorem 15
+    lean: SharpShiftTests.intersection_rank
+    module: Solution
+    status: proved
+  - source: Section 13.3, equation (18) for arbitrary intersections
+    lean: SharpShiftTests.intersection_generators
+    module: Solution
+    status: proved
+  - source: Proposition 17, orbit equivalence and multiplicative dependence
+    lean: SharpShiftTests.nome_orbit_iff
+    module: SharpShifts.Tests
+    status: proved
+  - source: Proof of Proposition 17, relations modulo roots of unity
+    lean: SharpShiftTests.nome_relations
+    module: SharpShifts.Tests
+    status: proved
+  - source: Proposition 17, transcendence degree of the arguments over K
+    lean: SharpShiftTests.nome_argument_rank
+    module: SharpShifts.Tests
+    status: proved
+  - source: Proposition 18, logarithms in an algebraic extension of a logarithm field
+    lean: SharpShiftTests.logarithm_field
+    module: Solution
+    status: proved
+  - source: Proposition 18, the polynomial criterion
+    lean: SharpShiftTests.polynomial_exp_iff
+    module: Solution
+    status: proved
+  - source: Section 15.1, rational independence of exponent vectors
+    lean: SharpShiftTests.monomial_independence
+    module: Solution
+    status: proved
+  - source: Proof of Corollary 20, finite products of integral powers of exp(πⁿ)
+    lean: SharpShiftTests.pi_power_product
+    module: Solution
+    status: proved
+  - source: Proof of Corollary 20, finite products for monomials of degree at least two
+    lean: SharpShiftTests.monomial_product
     module: Solution
     status: proved

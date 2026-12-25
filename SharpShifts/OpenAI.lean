@@ -3,8 +3,7 @@ module
 public import SharpShifts.Extra
 public import OAI.NumberTheory.Transcendence.Proofs.ExponentialAndLogarithmIndependence
 
-/-! No period assumptions are needed in this file. Import the actual proof,
-not the Comparator challenge statement. -/
+/-! The logarithm theorem gives the exponential tests for algebraic shifts. -/
 @[expose] public section
 noncomputable section
 namespace SharpShifts

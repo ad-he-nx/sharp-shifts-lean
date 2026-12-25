@@ -22,3 +22,48 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Solution"
+
+[[lean_lib]]
+name = "Targets"
+
+[[lean_lib]]
+name = "PowersOfBases"
+
+[[lean_lib]]
+name = "Rectangles"
+
+[[lean_lib]]
+name = "Rigidity"
+
+[[lean_lib]]
+name = "Continuum"
+
+[[lean_lib]]
+name = "PairwiseIntersection"
+
+[[lean_lib]]
+name = "FieldRank"
+
+[[lean_lib]]
+name = "FiniteIntersections"
+
+[[lean_lib]]
+name = "InfiniteIntersections"
+
+[[lean_lib]]
+name = "MonomialGenerators"
+
+[[lean_lib]]
+name = "PolynomialExponentials"
+
+[[lean_lib]]
+name = "PowerProducts"
+
+[[lean_lib]]
+name = "ExponentVectors"
+
+[[lean_lib]]
+name = "Monomials"
+
+[[lean_lib]]
+name = "TwoLogs"
