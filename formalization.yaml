@@ -4,14 +4,34 @@ project:
   description: >-
     Let x₁, x₂ and y₁, y₂ be two pairs of complex numbers, each linearly independent over ℚ.
     If the four shifts βᵢⱼ and all four exponentials exp(xᵢyⱼ − βᵢⱼ) are algebraic,
-    then xᵢyⱼ = βᵢⱼ for every i and j. For shifts in a field F strictly containing ℚ and contained
-    in the algebraic closure of ℚ(2πi) in ℂ, the degree of 2πi over F determines the possible
-    matrices of differences and the answers to the three, four and five exponentials tests. Over ℚ no such
-    matrix occurs. There are maximal proper algebraically closed subfields of ℂ that
-    separate the sharp and strong tests. In a family
-    constructed from ratios of logarithms, the sharp test is equivalent to a sum-free
-    condition and the strong test to a Sidon condition. Laurent monomials describe
-    arbitrary intersections of these fields.
+    then xᵢyⱼ = βᵢⱼ for every i and j.
+
+    Put τ = 2πi and let K be the algebraic closure of ℚ(τ) in ℂ. For ℚ ⊊ F ⊆ K, the
+    degree of τ over F determines the possible matrices of differences for shifts in F
+    and the answers to the three, four and five exponentials tests. Over ℚ no such matrix
+    occurs. In a family of maximal proper algebraically closed subfields of ℂ constructed
+    from ratios of logarithms, the sharp and strong four exponentials tests reduce
+    to a sum-free condition and a Sidon condition, respectively. Laurent monomials
+    generate arbitrary intersections of these fields up to algebraic closure.
+
+    For nonzero logarithms u and v of algebraic numbers, uv lies in K if and only if
+    both u and v are rational multiples of τ. It lies in the K-linear span of 1 and all
+    logarithms of algebraic numbers if and only if u or v is a rational multiple of τ.
+    For multiplicatively independent positive algebraic bases a and b, the powers
+    aˢ and bˢ are both algebraic precisely for rational values of the real exponent s.
+
+    For nonzero algebraic nomes q and r in the open unit disk, log(q)/τ and log(r)/τ
+    lie in the same GL₂⁺(ℚ)-orbit precisely when q and r are multiplicatively dependent.
+    For a finite family, the transcendence degree of the normalized logarithms over K
+    equals the multiplicative rank of the nomes modulo roots of unity.
+
+    Let x be a family of rationally independent logarithms of algebraic numbers.
+    For a polynomial P with algebraic coefficients, exp(P(x)) is algebraic precisely
+    when P is a rational linear form with no constant term. Monomials in x are
+    algebraically independent over ℚ̄ if and only if their exponent vectors are linearly
+    independent over ℚ. Every nontrivial finite product of integer powers of the numbers
+    exp(πⁿ), n = 0, 1, 2, …, is transcendental. The same holds for exp(M) as M runs through the
+    distinct monomials in x of total degree at least two.
   authors:
   - Adam Henriksson
   responsible_maintainers:
