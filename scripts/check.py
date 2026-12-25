@@ -58,6 +58,8 @@ def main():
     require(expected and len(set(expected)) == len(expected), "Missing or duplicate targets")
     challenge = read(cfg["challenge_module"] + ".lean")
     solution = read(cfg["solution_module"] + ".lean")
+    definitions = read("SharpShifts/Definitions.lean").removesuffix("end SharpShiftsV3\n")
+    require(challenge.startswith(definitions), "Challenge and solution definitions differ")
     require(len(challenge.splitlines()) <= 1000 and len(challenge.encode()) <= 100 * 1024,
             "Challenge exceeds the size limit")
     imports = re.findall(r"^(?:public )?import (\S+)", challenge, re.M)

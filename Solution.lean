@@ -1,64 +1,12 @@
 module
 
+public import SharpShifts.Definitions
 public import SharpShifts.OpenAI
-
-/-! # The sharp four exponentials conjecture
-
-Section 2 and Corollary 7 of Adam Henriksson, *A proof of the sharp four
-exponentials conjecture*, v3. The classification and equivalences below
-use the subfield of complex numbers algebraic over ℚ̄(2πi).
--/
 
 @[expose] public noncomputable section
 
 namespace SharpShiftsV3
 open IntermediateField
-
-abbrev FieldC := IntermediateField ℚ ℂ
-abbrev Mat (k : Type) := Matrix (Fin 2) (Fin 2) k
-abbrev qbar : FieldC := algebraicClosure ℚ ℂ
-def τ : ℂ := 2 * (Real.pi : ℂ) * Complex.I
-
-/-- The subfield F(z) of ℂ. -/
-def extend (F : FieldC) (z : ℂ) : FieldC := (adjoin F {z}).restrictScalars ℚ
-
-/-- The relative algebraic closure of ℚ̄(2πi) in ℂ. -/
-def K : FieldC := (algebraicClosure (extend qbar τ) ℂ).restrictScalars ℚ
-
-/-- The extension degree, with infinite degrees included. -/
-def degree (F : FieldC) : Cardinal := Module.rank F (adjoin F {τ})
-
-/-- The matrices of differences in Section 2, with explicit shifts. -/
-def 𝓔 (F : FieldC) : Set (Mat ℂ) :=
-  {M | ∃ (x y : Fin 2 → ℂ) (β : Matrix (Fin 2) (Fin 2) F),
-    LinearIndependent ℚ x ∧ LinearIndependent ℚ y ∧
-    (∀ i j, M i j = x i * y j - β i j) ∧ (∀ i j, Complex.exp (M i j) ∈ qbar)}
-
-def scale (A : Mat ℚ) : Mat ℂ := Matrix.of fun i j => τ * (A i j : ℂ)
-
-/-- The three alternatives in equation (2). -/
-def casesAt (d : Cardinal.{0}) : Set (Mat ℂ) :=
-  if d = 1 then Set.range scale
-  else if d = 2 then {0} ∪ scale '' {A | A.det ≠ 0}
-  else {0}
-
-/-- The F-linear span of 1 and all logarithms of algebraic numbers. -/
-def V (F : FieldC) : Submodule F ℂ :=
-  Submodule.span F (insert 1 {z : ℂ | Complex.exp z ∈ qbar})
-
-def threeExp (F : FieldC) : Prop :=
-  ∀ x₁ x₂ y : ℂ, x₁ ≠ 0 → x₂ ≠ 0 → y ≠ 0 → ∀ β₁ β₂ γ α : F,
-    Complex.exp (x₁ * y - β₁) ∈ qbar →
-    Complex.exp (x₂ * y - β₂) ∈ qbar →
-    Complex.exp ((γ : ℂ) * x₁ / x₂ - α) ∈ qbar →
-    x₂ * y = β₂ ∨ (γ : ℂ) * x₁ = α * x₂
-
-def fiveExp (F : FieldC) : Prop :=
-  ∀ x y : Fin 2 → ℂ, LinearIndependent ℚ x → LinearIndependent ℚ y →
-    ∀ β : Matrix (Fin 2) (Fin 2) F,
-    (∀ i j, Complex.exp (x i * y j - β i j) ∈ qbar) →
-    ∀ γ α : F, Complex.exp ((γ : ℂ) * x 1 / x 0 - α) ∈ qbar →
-    (∀ i j, x i * y j = β i j) ∧ (γ : ℂ) * x 1 = α * x 0
 
 theorem mem_differences_iff {F : FieldC} {M : Mat ℂ} :
     M ∈ SharpShifts.differences F ↔
