@@ -1,0 +1,70 @@
+Alaoglu–Erdős — Two rational powers of distinct primes
+
+Copyright 2026 Evan Sinclair Smith. Original contributions licensed under Apache-2.0.
+See LICENSE. Upstream notices and terms remain in effect.
+
+Evan Sinclair Smith directed this port of the R1 proof from Solved
+Conjectures v1.2.0, with assistance from OpenAI Codex.
+https://github.com/evnsnclr/solved-conjectures/tree/b1096a67bf3052e6b97e72e974925eb353a126f7/results/alaoglu-erdos
+See SOURCES.md for mathematical credit, the later proof by @kimihiro64,
+the history of the formalization and the role of automated tools.
+
+Formal Conjectures
+Copyright 2026 The Formal Conjectures Authors.
+Challenge and Solution adapt the theorem in Wikipedia/ColossallyAbundantNumber.
+They omit the catalogue attributes and change the imports. Solution provides
+the proof. See licenses/Apache-FormalConjectures.txt.
+
+Left to Solve
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+AE/Reduction.lean adapts Michael Bisbjerg's (@LordMike) R1, PR 13036,
+with a standalone statement and exposed hypotheses. AE/Original.lean
+adapts @ppleskov's H2, PR 24685, changing the import and theorem name.
+Both use Lean's module system. See licenses/NOTICE-LTS.txt and
+licenses/Apache-LTS.txt.
+
+OpenAI
+https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean
+The 800 modules under OAI originate in the OpenAI Lean library.
+AE/JointFour.lean extracts an assembly theorem from Proofs/JointPeriods
+with its required imports. AE/FourExponentials.lean changes the matching
+import. Upstream references to LICENSE in these Lean sources refer to
+licenses/Apache-OpenAI-Lean.txt.
+
+Shared Lean 4.35.0 changes
+Copyright 2026 Evan Sinclair Smith.
+https://github.com/evnsnclr/erdos-364-strong-palomar/tree/8c47a43a87d111d858c318313872a0d18d05e5b0
+Four marked compatibility changes come from the Erdős 364 port, in
+Arith/Place/Defs, Arith/Place/Value, Shared/Batcher and
+Tensor/Diagonal/HostCargo under OAI/NumberTheory/Transcendence.
+See licenses/Apache-Erdos364-Port.txt and licenses/Erdos364-Port-NOTICE.txt.
+
+The notices in licenses/Original-NOTICE.txt and
+licenses/Erdos364-Port-NOTICE.txt describe the earlier projects.
+Their file lists, checks and licensing statements refer to those versions.
+This notice preserves the respective credits and grants no additional rights.
+
+Additional Lean 4.35.0 adaptations in this port
+The following modules under OAI/NumberTheory/Transcendence use direct
+imports, explicit endomorphism and path conversions, local completeness
+proofs or a larger finite instance search budget.
+  Arith/Local/StdEmb
+  Arith/Scale/Quotient
+  Curves/Cover/Descent
+  Curves/Localization/CarrierSpec
+  Curves/Localization/Packet
+  Curves/Localization/Trace
+  Curves/Localization/Uniformization
+  Curves/Localization/Weight
+  Curves/Paths/BasisSpec
+  Curves/Paths/Graph
+  Curves/Paths/PathBasis
+  Curves/Paths/ProPath
+  Curves/RCost/Height
+  Deep/Et/EtO
+  Geo/Betti/Path
+  Geo/Betti/Turn
+  Geo/Cx/Actions
+  Geo/Point/Aff
+  PadicLogarithms/Torus/Flow
+  PadicLogarithms/Torus/Kernel

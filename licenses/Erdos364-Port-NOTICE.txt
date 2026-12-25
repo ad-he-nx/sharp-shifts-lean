@@ -1,0 +1,27 @@
+Erdős 364 strong
+Copyright 2026 Evan Sinclair Smith
+
+The original contributions to this standalone project are licensed under
+the Apache License, Version 2.0. See LICENSE. Third-party materials retain
+their own notices and licences. The historical notice in
+licenses/Original-NOTICE.txt records the terms and credits of the earlier
+collection release. It does not describe the licence of this port.
+
+The mathematical development and source credits are recorded at
+https://github.com/evnsnclr/solved-conjectures/tree/230c07602d930bbb25d6ec1ff9d04f52cf21259c
+The 646 files in OAI originate from OpenAI's repository at
+https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean
+Eight files carry marked Lean 4.35.0 compatibility edits to imports or proof
+bodies. The other 638 files are unchanged.
+See licenses/Apache-OpenAI-Lean.txt for the relevant upstream terms.
+
+The statement in Challenge and the predicates in Solution adapt the Formal
+Conjectures statement and definitions. Copyright 2025 The Formal Conjectures
+Authors. See licenses/Apache-FormalConjectures.txt. Solution was adapted
+from lean/OneFile.lean using module headers, public imports and a public
+section with exposed definitions. Diagnostic print commands were removed.
+
+The scripts directory includes two unmodified files from
+https://github.com/PalomarRegistry/PalomarTemplate/tree/2891de4c48955af824969a263d31b25e7a9a1406/scripts
+See licenses/Apache-PalomarTemplate.txt. The notice copied from the
+original development under licenses describes that original release.

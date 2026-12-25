@@ -1,0 +1,166 @@
+version: v0.4
+project:
+  name: A proof of the sharp four exponentials conjecture
+  description: >-
+    Let x₁, x₂ and y₁, y₂ be two pairs of complex numbers, each linearly independent over ℚ.
+    If the four shifts βᵢⱼ and all four exponentials exp(xᵢyⱼ − βᵢⱼ) are algebraic, then each
+    product xᵢyⱼ equals its shift. For shifts in a field F of numbers algebraic over ℚ̄(2πi),
+    the possible matrices of differences are classified by the degree of 2πi over F.
+    The rational field is exceptional. The same degree determines the sharp three and five
+    exponentials tests.
+  authors:
+  - Adam Henriksson
+  responsible_maintainers:
+  - Adam Henriksson
+  license: CC-BY-4.0
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J85
+  - 11J81
+  - 11J91
+sources:
+- title: 'A proof of the sharp four exponentials conjecture: Algebraic independence of single-valued polylogarithms'
+  authors:
+  - Adam Henriksson
+  id: doi:10.5281/zenodo.25625491
+  location: paper.pdf
+  type: paper
+  relationship: formalizes
+  author_endorsement: participated
+  license: CC-BY-4.0
+  note: Version 3, 25 December 2026. Section 2 and the specializations of Corollary 7 described below.
+- title: Sharp-shifts
+  authors:
+  - Adam Henriksson
+  id: doi:10.5281/zenodo.25620068
+  location: https://zenodo.org/records/25620068
+  type: paper
+  relationship: background
+  author_endorsement: participated
+  license: CC-BY-4.0
+  note: Version 2, 25 December 2026.
+- title: affinelog v1
+  authors:
+  - Adam Henriksson
+  id: doi:10.5281/zenodo.25140354
+  location: https://zenodo.org/records/25140354
+  type: paper
+  relationship: background
+  author_endorsement: participated
+  license: CC-BY-4.0
+  note: Version 1, 13 December 2026.
+- title: Hopf algebras and transcendental numbers
+  authors:
+  - Michel Waldschmidt
+  type: paper
+  relationship: background
+  location: Section 1.1 and Conjecture 1.5
+  note: Zeta Functions, Topology and Quantum Physics, 2005, pages 197–219. Reference [19].
+- title: Schanuel’s conjecture
+  authors:
+  - OpenAI
+  type: paper
+  relationship: background
+  location: Corollary 1.3
+  note: Preprint dated 9 December 2026. Algebraic independence of rationally independent logarithms of algebraic numbers. Reference [15].
+- title: Sparse exponential arrays and sharp shifts
+  authors:
+  - Adam Henriksson
+  id: doi:10.5281/zenodo.25391692
+  location: https://zenodo.org/records/25391692
+  type: paper
+  relationship: background
+  author_endorsement: participated
+  note: The affine linear forms used in Section 2. Reference [12].
+related_formalizations:
+- id: https://zenodo.org/records/25625491
+  relationship: adapts
+  note: The SharpShifts sources accompanying version 3 provide the proof and manuscript statements.
+- id: https://zenodo.org/records/25623825
+  relationship: builds-on
+  note: The original Lean formalization cited in Section 10.
+- id: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean
+  relationship: builds-on
+  note: OpenAI’s library in version 3. The logarithm independence theorem is used through its proof assembly.
+- id: https://github.com/evnsnclr/alaoglu-erdos-palomar/tree/718922c74061d83e54d24dcba6246f2320d7128b/OAI
+  relationship: builds-on
+  note: Evan Sinclair Smith’s Lean 4.35.0 port supplies the imported OpenAI library modules under Apache 2.0. See NOTICE.md.
+status:
+  scope: >-
+    The sharp four exponentials conjecture with arbitrary algebraic shifts. Theorem 1 and
+    Corollary 7 for fields contained in the relative algebraic closure of ℚ̄(2πi) in ℂ,
+    including the rational case, roots of unity and the examples obtained by adjoining powers of 2πi.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.3 Astra
+    framework: OpenAI
+    tool_setup: >-
+      The manuscript credits GPT-6.3 Astra with the main AI contributions to the proof
+      and reports AI assistance with the research, programs and a draft of the paper.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: not tracked
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: >-
+      Selection of the v3 results, port to Lean 4.35.0, integration of the logarithm
+      independence proof, standalone statements, verification and repository preparation.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: not tracked
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The comparison takes K to be the relative algebraic closure of ℚ̄(2πi) in ℂ,
+    as in the final paragraph of Section 2. Theorem 1 and Corollary 7 in the paper
+    allow larger fields. The results on normalized periods, single-valued polylogarithms
+    and multiple zeta values are outside this comparison. The degree uses cardinal rank,
+    and invertibility of a rational matrix is expressed by nonvanishing of the determinant.
+review:
+  status: self-assessed
+  notes: The results have not been independently reviewed. The seven targets include the equality of the sets of matrices, so both necessity and attainability are compared.
+alignment:
+  namespace: SharpShiftsV3
+  statements:
+  - source: Section 2, the sharp four exponentials conjecture with algebraic shifts
+    lean: SharpShiftsV3.sharp_four_exponentials
+    module: Solution
+    status: proved
+  - source: Theorem 1, the exact set for algebraic shifts
+    lean: SharpShiftsV3.algebraic_shifts
+    module: Solution
+    status: proved
+  - source: Theorem 1, the exceptional field of rational numbers
+    lean: SharpShiftsV3.rational_shifts
+    module: Solution
+    status: proved
+  - source: Theorem 1, equation (2) for ℚ ⊊ F ⊆ K
+    lean: SharpShiftsV3.classification
+    module: Solution
+    status: proved
+  - source: Theorem 1, the root of unity conclusion for F ⊆ K
+    lean: SharpShiftsV3.torsion
+    module: Solution
+    status: proved
+  - source: Section 2, degree and classification after adjoining a positive power of 2πi to a field of algebraic numbers
+    lean: SharpShiftsV3.power_shifts
+    module: Solution
+    status: proved
+  - source: Corollary 7 for F ⊆ K, including the three and five exponentials tests
+    lean: SharpShiftsV3.corollary7
+    module: Solution
+    status: proved

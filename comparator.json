@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SharpShiftsV3.sharp_four_exponentials",
+    "SharpShiftsV3.algebraic_shifts",
+    "SharpShiftsV3.rational_shifts",
+    "SharpShiftsV3.classification",
+    "SharpShiftsV3.torsion",
+    "SharpShiftsV3.power_shifts",
+    "SharpShiftsV3.corollary7"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
